@@ -170,13 +170,16 @@ class UsTaxEngineService(models.AbstractModel):
         """
         self = self.sudo()
         ICP = self.env["ir.config_parameter"].sudo()
+        partner_id = partner.id if partner else None
 
         if ICP.get_param("l10n_us_tax.engine_active", "False") != "True":
             return {"source": "disabled"}
 
         # Step 1: Validate address is US
         if not address or not is_us_address(address):
-            return self._skip(apply_fn, "skip_non_us", res_model, res_id, address)
+            return self._skip(
+                apply_fn, "skip_non_us", res_model, res_id, address, partner_id
+            )
 
         zip_code = address.get("zip", "")
         state_code = address.get("state", "")
@@ -184,7 +187,9 @@ class UsTaxEngineService(models.AbstractModel):
             _logger.warning(
                 "Tax engine: missing ZIP or state for %s %s", res_model, res_id
             )
-            return self._skip(apply_fn, "skip_no_address", res_model, res_id, address)
+            return self._skip(
+                apply_fn, "skip_no_address", res_model, res_id, address, partner_id
+            )
 
         # Step 2: Resolve state record
         state = self.env["res.country.state"].search(
@@ -210,6 +215,7 @@ class UsTaxEngineService(models.AbstractModel):
                 tax_amount=0,
                 state_id=state.id if state else False,
                 nexus_applied=False,
+                partner_id=partner_id,
                 applied=final_result["applied"],
             )
             return final_result
@@ -227,7 +233,7 @@ class UsTaxEngineService(models.AbstractModel):
                 tax_amount=0,
                 state_id=state.id if state else False,
                 nexus_applied=has_nexus,
-                partner_id=partner.id,
+                partner_id=partner_id,
                 applied=final_result["applied"],
             )
             return final_result
@@ -307,6 +313,7 @@ class UsTaxEngineService(models.AbstractModel):
                     "error",
                     state_id=state.id if state else False,
                     nexus_applied=has_nexus,
+                    partner_id=partner_id,
                 )
                 raise
             line_tax = round(line.price_subtotal * rate_result["total_rate"], 4)
@@ -350,12 +357,13 @@ class UsTaxEngineService(models.AbstractModel):
             state_rate=best_rate.get("state_rate", 0),
             county_rate=best_rate.get("county_rate", 0),
             provider_id=used_provider_id,
+            partner_id=partner_id,
             applied=final_result["applied"],
         )
         return final_result
 
     @api.model
-    def _skip(self, apply_fn, source, res_model, res_id, address):
+    def _skip(self, apply_fn, source, res_model, res_id, address, partner_id=None):
         """Answer a document the engine does not price.
 
         Its lines still go through apply_fn, so a tax the engine wrote
@@ -374,6 +382,7 @@ class UsTaxEngineService(models.AbstractModel):
                 res_id,
                 address or {},
                 source,
+                partner_id=partner_id,
                 applied=final_result["applied"],
             )
         return final_result

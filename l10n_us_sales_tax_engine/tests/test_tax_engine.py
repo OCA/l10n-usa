@@ -192,7 +192,9 @@ class TestTaxEngineApply(UsTaxBaseTest):
         with patch.object(ProviderLocal, "get_rate", side_effect=second_line_fails):
             result = self.env["us.tax.engine.service"].calculate_for_sale_order(order)
         self.assertEqual(result["source"], "error")
-        self.assertEqual(self._last_log(order).status, "error")
+        row = self._last_log(order)
+        self.assertEqual(row.status, "error")
+        self.assertEqual(row.partner_id, self.partner_fl)
 
     def test_engine_taxes_are_price_excluded(self):
         """Reused taxes: one without override, one set to tax_included."""
@@ -344,6 +346,52 @@ class TestTaxEngineApply(UsTaxBaseTest):
         row = self._last_log(order)
         self.assertEqual(row.source, "skip_non_us")
         self.assertEqual(row.status, "skipped")
+        self.assertEqual(row.partner_id, self.partner_fl)
+
+    @mute_logger(_TAX_ENGINE_LOGGER)
+    def test_skip_without_zip_row_names_the_customer(self):
+        order = self._create_fl_order(user=self.salesman)
+        order.action_calculate_us_tax()
+        order.partner_shipping_id = self.env["res.partner"].create(
+            {"name": "No ZIP", "state_id": self.fl.id, "country_id": self.us.id}
+        )
+        order.action_calculate_us_tax()
+        row = self._last_log(order)
+        self.assertEqual(row.source, "skip_no_address")
+        self.assertEqual(row.partner_id, self.partner_fl)
+
+    def test_calculation_rows_name_the_customer(self):
+        partner_ny = self.env["res.partner"].create(
+            {
+                "name": "Test Customer NY",
+                "zip": "10001",
+                "state_id": self.ny.id,
+                "country_id": self.us.id,
+            }
+        )
+        exempt_product = self.env["product.product"].create(
+            {
+                "name": "Exempt Item",
+                "type": "consu",
+                "us_tax_category_id": self.cat_exempt.id,
+            }
+        )
+        exempt_line = dict(self._priced_line_vals(), product_id=exempt_product.id)
+        cases = {
+            "local": {},
+            "exempt_nexus": {"partner_shipping_id": partner_ny.id},
+            "exempt_rule": {
+                "order_line": [Command.clear(), Command.create(exempt_line)]
+            },
+        }
+        for source, vals in cases.items():
+            with self.subTest(source=source):
+                order = self._create_fl_order()
+                order.write(vals)
+                order.action_calculate_us_tax()
+                row = self._last_log(order)
+                self.assertEqual(row.source, source)
+                self.assertEqual(row.partner_id, self.partner_fl)
 
     def _tax_removed_notes(self, document):
         return document.sudo().message_ids.filtered(
