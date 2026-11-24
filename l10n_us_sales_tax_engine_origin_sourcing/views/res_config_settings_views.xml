@@ -18,6 +18,15 @@
                     <label for="us_tax_sourcing" string="Tax Sourcing" />
                     <field name="us_tax_sourcing" />
                 </setting>
+                <setting
+                    id="us_tax_origin_without_address"
+                    company_dependent="1"
+                    invisible="not us_tax_engine_active or us_tax_sourcing == 'origin'"
+                    string="Customers Without Address"
+                    help="Rate new sales orders and customer invoices with the company address when the customer has no ZIP and is not located in another state or country. Unchecked, they are not rated."
+                >
+                    <field name="us_tax_origin_without_address" />
+                </setting>
             </xpath>
         </field>
     </record>

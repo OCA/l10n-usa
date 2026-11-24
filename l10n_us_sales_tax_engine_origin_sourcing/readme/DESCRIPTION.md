@@ -9,5 +9,9 @@ Company Address* check, so a company can mix in-store pickups and shipped
 orders. This covers intrastate sales in origin-based states and in-store sales
 in any state.
 
+A company that keeps destination sourcing can still rate with its own address
+the documents of customers that have no address, which the engine alone leaves
+without tax.
+
 Every calculation log records whether the customer's or the company's address
 was rated.

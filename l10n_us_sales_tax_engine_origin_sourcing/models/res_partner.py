@@ -8,7 +8,7 @@ class ResPartner(models.Model):
 
     @api.constrains("zip", "state_id", "country_id")
     def _check_us_tax_sourcing(self):
-        """Keep the address of an origin-sourcing company complete.
+        """Keep the address of a company that rates with it complete.
 
         The address fields of a company are stored on its partner, which can
         be edited without going through the company form.
@@ -17,7 +17,12 @@ class ResPartner(models.Model):
             self.env["res.company"]
             .sudo()
             .search(
-                [("partner_id", "in", self.ids), ("us_tax_sourcing", "=", "origin")]
+                [
+                    ("partner_id", "in", self.ids),
+                    "|",
+                    ("us_tax_sourcing", "=", "origin"),
+                    ("us_tax_origin_without_address", "=", True),
+                ]
             )
         )
         companies._check_us_tax_sourcing()
