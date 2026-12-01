@@ -102,6 +102,7 @@ class TestProviderOutage(UsTaxBaseTest):
                     ("res_model", "=", "sale.order"),
                     ("res_id", "=", order.id),
                     ("status", "=", "error"),
+                    ("partner_id", "=", self.partner_fl.id),
                 ]
             ),
             1,
