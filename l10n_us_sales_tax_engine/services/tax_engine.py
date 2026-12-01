@@ -356,6 +356,9 @@ class UsTaxEngineService(models.AbstractModel):
             total_rate=best_rate.get("total_rate", 0),
             state_rate=best_rate.get("state_rate", 0),
             county_rate=best_rate.get("county_rate", 0),
+            city_rate=best_rate.get("city_rate", 0),
+            district_rate=best_rate.get("district_rate", 0),
+            county=best_rate.get("county"),
             provider_id=used_provider_id,
             partner_id=partner_id,
             applied=final_result["applied"],
@@ -873,6 +876,9 @@ class UsTaxEngineService(models.AbstractModel):
         county_rate=0,
         partner_id=None,
         applied=True,
+        city_rate=0,
+        district_rate=0,
+        county=None,
     ):
         # Resolve state_id from address if not provided
         if not state_id and address.get("state"):
@@ -889,6 +895,7 @@ class UsTaxEngineService(models.AbstractModel):
                 "partner_id": partner_id,
                 "shipping_zip": address.get("zip", ""),
                 "shipping_city": address.get("city", ""),
+                "shipping_county": county or address.get("county") or False,
                 "shipping_state_id": state_id or False,
                 "full_address": address.get("address", ""),
                 "source": source,
@@ -897,6 +904,8 @@ class UsTaxEngineService(models.AbstractModel):
                 "total_rate": total_rate,
                 "state_rate": state_rate,
                 "county_rate": county_rate,
+                "city_rate": city_rate,
+                "district_rate": district_rate,
                 "taxable_amount": taxable_amount,
                 "tax_amount": tax_amount,
                 "calculated_by": self.env.user.id,

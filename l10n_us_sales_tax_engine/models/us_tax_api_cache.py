@@ -20,6 +20,7 @@ class UsTaxApiCache(models.Model):
     county_rate = fields.Float(digits=(5, 4))
     city_rate = fields.Float(digits=(5, 4))
     district_rate = fields.Float(digits=(5, 4))
+    county = fields.Char(help="County the provider resolved the address to.")
     source_date = fields.Date(help="Rate effective date reported by provider.")
     cached_at = fields.Datetime(default=fields.Datetime.now)
     expires_at = fields.Datetime(index=True)
@@ -85,6 +86,7 @@ class UsTaxApiCache(models.Model):
             "county_rate": rates.get("county_rate", 0.0),
             "city_rate": rates.get("city_rate", 0.0),
             "district_rate": rates.get("district_rate", 0.0),
+            "county": rates.get("county") or False,
             "source_date": rates.get("source_date"),
             "cached_at": now,
             "expires_at": expires,

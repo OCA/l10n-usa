@@ -69,6 +69,7 @@ class ProviderLocal(ProviderBase):
                 "source_date": str(rate.effective_date),
                 "source": rate.source,
                 "jurisdiction": jurisdiction.complete_name,
+                "county": jurisdiction.county,
             }
         )
 
@@ -79,6 +80,7 @@ class ProviderLocal(ProviderBase):
             "city_rate": raw.get("city_rate", 0.0),
             "district_rate": raw.get("district_rate", 0.0),
             "total_rate": raw.get("total_rate", 0.0),
+            "county": raw.get("county") or "",
             "source_date": raw.get("source_date"),
             "raw_response": raw,
         }
