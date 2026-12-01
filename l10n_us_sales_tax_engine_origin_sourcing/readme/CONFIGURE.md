@@ -14,7 +14,11 @@ To configure this module, you need to:
      be left incomplete afterwards, neither on the company nor on its contact.
      The whole rate comes from the company address: see the roadmap for
      states with mixed sourcing, such as California.
-4. Save.
+4. With *Destination*, optionally check *Customers Without Address*: new
+   sales orders and customer invoices whose customer has no ZIP are rated with
+   the company address, instead of not being rated at all. It needs the same
+   complete company address as *Origin*.
+5. Save.
 
 ![Tax Sourcing setting](../static/description/configure_tax_sourcing.png)
 

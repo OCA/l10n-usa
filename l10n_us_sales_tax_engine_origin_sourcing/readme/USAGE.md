@@ -5,8 +5,13 @@ To use this module, you need to:
    - checked when the company uses *Origin* sourcing and the customer's
      delivery address is in the company's state, or has no state and no
      country other than the United States;
+   - checked too when the company uses *Destination* sourcing with
+     *Customers Without Address*, and the delivery address has no ZIP and
+     nothing locates the customer elsewhere: a state, a country or a foreign
+     postal code on the customer, on its company or on the delivery or invoice
+     address of the document is enough to leave it unchecked;
    - unchecked when the delivery address is in another state or another
-     country, and whenever the company uses *Destination* sourcing.
+     country, and otherwise whenever the company uses *Destination* sourcing.
 2. Leave the check on to rate the tax with the address of the document's
    company or branch. Check it by hand for an in-store pickup by an
    out-of-state customer. Uncheck it to rate with the customer's address: on
@@ -18,9 +23,10 @@ To use this module, you need to:
    state (`US Sales Tax <state> <rate>%`).
 
 The check can be changed while the order is a quotation (sent or not) and
-while the invoice is in draft. It is recomputed when the company or the
-delivery address of the document changes. Changing the company setting, or the
-state or country of a customer, does not change existing documents.
+while the invoice is in draft. It is recomputed when the company, the customer
+or the delivery address of the document changes, and on sales orders also when
+the invoice address changes. Changing the company setting, or the state or
+country of a customer, does not change existing documents.
 
 When the check is on and the delivery address is in a different state from the
 company's, the draft order or invoice shows a warning. It does not block
@@ -43,7 +49,13 @@ Special cases:
 - Customer outside the United States: no US tax, as with the engine alone,
   even if the check is on.
 - Customer without an address (counter sale): rated with the company address
-  when the check is on.
+  when the check is on. With *Customers Without Address* the check comes on
+  by itself. A customer with no address at all who is really in another state
+  is rated with the company address too, since nothing on the record says
+  otherwise: filter the calculation logs by *Tax Sourcing = Origin* to list
+  the documents rated this way and complete those customers. Completing the
+  address later does not change existing documents: uncheck *Tax Based on
+  Company Address* on the draft ones.
 - Company without a complete US address (5-digit ZIP, state and United States
   as country) on a document with the check on: the draft document shows a
   warning and the customer's address is used.

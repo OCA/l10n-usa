@@ -10,3 +10,7 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.us_tax_sourcing",
         readonly=False,
     )
+    us_tax_origin_without_address = fields.Boolean(
+        related="company_id.us_tax_origin_without_address",
+        readonly=False,
+    )

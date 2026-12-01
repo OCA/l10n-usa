@@ -1,2 +1,3 @@
 - Binhex \<<https://binhex.cloud>\>
   - Edilio Escalona Almira \<<e.escalona@binhex.cloud>\>
+  - Carlos R. Rodriguez Trujillo \<<c.rodriguez@binhex.cloud>\>
