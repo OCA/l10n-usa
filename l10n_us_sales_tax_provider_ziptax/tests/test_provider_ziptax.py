@@ -115,3 +115,4 @@ class TestProviderZipTax(UsTaxBaseTest):
         self.assertAlmostEqual(result["state_rate"], 0.06, places=4)
         self.assertAlmostEqual(result["county_rate"], 0.01, places=4)
         self.assertAlmostEqual(result["city_rate"], 0.0, places=4)
+        self.assertEqual(result["county"], "MIAMI-DADE")
