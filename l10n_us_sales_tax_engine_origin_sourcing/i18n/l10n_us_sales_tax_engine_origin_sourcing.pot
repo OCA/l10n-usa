@@ -50,7 +50,7 @@ msgstr ""
 #: code:addons/l10n_us_sales_tax_engine_origin_sourcing/models/res_company.py:0
 msgid ""
 "Company %(company)s needs a 5-digit ZIP, a state and United States as "
-"country to use origin-based US tax sourcing."
+"country to rate US sales tax with its own address."
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine_origin_sourcing
@@ -70,6 +70,12 @@ msgid "Company Address Used for Out-of-State Customer"
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine_origin_sourcing
+#: model:ir.model.fields,field_description:l10n_us_sales_tax_engine_origin_sourcing.field_res_company__us_tax_origin_without_address
+#: model:ir.model.fields,field_description:l10n_us_sales_tax_engine_origin_sourcing.field_res_config_settings__us_tax_origin_without_address
+msgid "Company Address for Customers Without Address"
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine_origin_sourcing
 #: model:ir.model,name:l10n_us_sales_tax_engine_origin_sourcing.model_res_config_settings
 msgid "Config Settings"
 msgstr ""
@@ -77,6 +83,11 @@ msgstr ""
 #. module: l10n_us_sales_tax_engine_origin_sourcing
 #: model:ir.model,name:l10n_us_sales_tax_engine_origin_sourcing.model_res_partner
 msgid "Contact"
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine_origin_sourcing
+#: model_terms:ir.ui.view,arch_db:l10n_us_sales_tax_engine_origin_sourcing.res_config_settings_view_us_tax
+msgid "Customers Without Address"
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine_origin_sourcing
@@ -113,7 +124,15 @@ msgid ""
 "Rate US sales tax with the address of the document's company instead of the "
 "customer's delivery address. Checked by default when the company uses origin"
 " sourcing and the delivery address is in the company's state or has no "
-"state."
+"state, and when the company rates customers without address with its own."
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine_origin_sourcing
+#: model_terms:ir.ui.view,arch_db:l10n_us_sales_tax_engine_origin_sourcing.res_config_settings_view_us_tax
+msgid ""
+"Rate new sales orders and customer invoices with the company address when "
+"the customer has no ZIP and is not located in another state or country. "
+"Unchecked, they are not rated."
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine_origin_sourcing
@@ -171,4 +190,14 @@ msgstr ""
 msgid ""
 "Whose address was used: the customer's (destination) or the document "
 "company's (origin)."
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine_origin_sourcing
+#: model:ir.model.fields,help:l10n_us_sales_tax_engine_origin_sourcing.field_res_company__us_tax_origin_without_address
+#: model:ir.model.fields,help:l10n_us_sales_tax_engine_origin_sourcing.field_res_config_settings__us_tax_origin_without_address
+msgid ""
+"With destination sourcing, rate new sales orders and customer invoices with "
+"the company address when the customer has no ZIP and nothing on the document"
+" locates the customer in another state or country. Otherwise such documents "
+"are not rated at all."
 msgstr ""
