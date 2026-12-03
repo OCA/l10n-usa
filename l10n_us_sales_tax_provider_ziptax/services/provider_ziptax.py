@@ -86,6 +86,7 @@ class ProviderZipTax(ProviderBase):
             "city_rate": float(raw.get("citySalesTax", 0)),
             "district_rate": float(raw.get("districtSalesTax", 0)),
             "total_rate": float(raw.get("taxSales", 0)),
+            "county": raw.get("geoCounty") or "",
             "source_date": None,
             "raw_response": raw,
         }
