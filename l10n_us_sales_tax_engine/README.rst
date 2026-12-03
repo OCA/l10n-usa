@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ===================
 US Sales Tax Engine
 ===================
@@ -17,7 +13,7 @@ US Sales Tax Engine
 .. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
     :target: https://odoo-community.org/page/development-status
     :alt: Alpha
-.. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fl10n--usa-lightgray.png?logo=github
@@ -125,7 +121,9 @@ category and month for as long as **Cache TTL (hours)** says, so that
 repeated calculations on the same address cost no external call. The
 cron only archives: nothing is deleted, and the archived entries stay
 readable with the *Expired* filter, which keeps the record of what rate
-was applied and when.
+was applied and when. They are also the rates the *Use Last Cache*
+failure policy falls back on when no provider answers; such a
+calculation is logged with the source *Expired Cached Result*.
 
 **US Tax: Reset Monthly API Call Counters** (monthly) — sets **Calls
 This Month** back to zero on every provider and re-arms the warning that
