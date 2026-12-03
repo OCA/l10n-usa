@@ -34,6 +34,7 @@ class UsTaxCalculationLog(models.Model):
             ("local", "Local Database"),
             ("api", "External API"),
             ("cache", "Cached Result"),
+            ("cache_expired", "Expired Cached Result"),
             ("manual", "Manual Rate"),
             ("exempt_nexus", "Exempt — No Nexus"),
             ("exempt_rule", "Exempt — Tax Rule"),

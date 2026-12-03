@@ -14,7 +14,7 @@
                     name="source"
                     decoration-success="source=='local'"
                     decoration-info="source=='cache'"
-                    decoration-warning="source=='error'"
+                    decoration-warning="source in ('error', 'cache_expired')"
                 />
                 <field name="total_rate" widget="percentage" />
                 <field name="taxable_amount" />
