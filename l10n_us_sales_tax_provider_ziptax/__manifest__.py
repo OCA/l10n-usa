@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 {
     "name": "US Sales Tax Engine - ZipTax Provider",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.1.0",
     "category": "Accounting/Localizations",
     "summary": "ZipTax (zip.tax) provider plugin for the US Sales Tax Engine.",
     "author": "Binhex, Odoo Community Association (OCA)",
