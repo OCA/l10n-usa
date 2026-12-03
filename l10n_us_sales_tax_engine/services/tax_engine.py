@@ -552,9 +552,16 @@ class UsTaxEngineService(models.AbstractModel):
                 f'Last error: {last_error}'
             )
         if fail_policy == "last_cache":
-            # Try expired cache
-            entry = self.env["us.tax.api.cache"].search(
-                [("address_hash", "=", cache_hash)], order="cached_at desc", limit=1
+            # Try expired cache. The daily purge archives the expired
+            # entries, so the archived ones are searched too.
+            entry = (
+                self.env["us.tax.api.cache"]
+                .with_context(active_test=False)
+                .search(
+                    [("address_hash", "=", cache_hash)],
+                    order="cached_at desc",
+                    limit=1,
+                )
             )
             if entry:
                 _logger.warning("Using expired cache for %s", cache_hash[:12])
@@ -564,6 +571,7 @@ class UsTaxEngineService(models.AbstractModel):
                     "county_rate": entry.county_rate,
                     "city_rate": entry.city_rate,
                     "district_rate": entry.district_rate,
+                    "county": entry.county or "",
                     "source": "cache_expired",
                 }
         # warn or manual → return 0 tax
