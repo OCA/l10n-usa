@@ -53,6 +53,11 @@ class ResConfigSettings(models.TransientModel):
         default="warn",
         help="What happens when all configured API providers fail.",
     )
+    us_tax_payable_account_id = fields.Many2one(
+        related="company_id.root_id.us_tax_payable_account_id",
+        readonly=False,
+        check_company=True,
+    )
     us_tax_cache_ttl_hours = fields.Integer(
         string="Cache TTL (hours)",
         config_parameter="l10n_us_tax.cache_ttl_hours",

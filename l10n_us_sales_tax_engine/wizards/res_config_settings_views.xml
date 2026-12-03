@@ -44,6 +44,21 @@
                         <field name="us_tax_fail_policy" />
                     </setting>
                     <setting
+                        id="us_tax_payable_account"
+                        invisible="not us_tax_engine_active"
+                        help="Liability account for the tax collected. Set on the taxes the engine creates when they have none; shared by the company and its branches."
+                    >
+                        <label
+                            for="us_tax_payable_account_id"
+                            string="Sales Tax Payable Account"
+                        />
+                        <field
+                            name="us_tax_payable_account_id"
+                            options="{'no_create': True}"
+                            domain="[('account_type', '=', 'liability_current'), ('deprecated', '=', False), ('company_ids', 'parent_of', company_id)]"
+                        />
+                    </setting>
+                    <setting
                         id="us_tax_cache_ttl"
                         invisible="not us_tax_engine_active"
                         help="Hours to keep API responses in cache. Default: 720 (30 days)."

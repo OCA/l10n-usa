@@ -7,10 +7,28 @@ nothing else.
 ![Engine disabled](../static/description/screenshot_01_settings_disabled.png)
 
 Once it is ticked, the block shows **Automatic Tax Calculation**,
-**Engine Mode**, **API Failure Policy**, **Cache TTL (hours)** and **ZIP
-Confidence Threshold**.
+**Engine Mode**, **API Failure Policy**, **Sales Tax Payable Account**,
+**Cache TTL (hours)** and **ZIP Confidence Threshold**.
 
 ![Engine enabled](../static/description/screenshot_02_settings_enabled.png)
+
+## Sales tax payable account
+
+The engine creates its taxes on its own, one per state and rate, the
+first time a rate is needed. A tax created that way has no account, so
+the tax collected is booked on the income account of the invoice line.
+
+**Settings → Invoicing → US Sales Tax Engine → Sales Tax Payable
+Account** is the liability account those taxes book on. The engine sets
+it on the taxes it creates and, the next time they are used, on the ones
+it created before that have no account. An account set by hand on a tax
+is kept, and journal entries already posted are not changed. For the
+same reason, changing the setting later does not move the taxes that
+already have an account: change it on those taxes by hand.
+
+The taxes are shared by a company and its branches, so the setting is
+kept on the main company. Left empty, the taxes are created with no
+account, as before.
 
 ## Automatic tax calculation
 
