@@ -377,6 +377,7 @@ msgid "Counties"
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine
+#: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_us_tax_api_cache__county
 #: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_us_tax_jurisdiction__county
 #: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_us_tax_zip_mapping__county
 #: model:ir.model.fields.selection,name:l10n_us_sales_tax_engine.selection__us_tax_jurisdiction__type__county
@@ -394,6 +395,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_us_tax_calculation_log__county_rate
 #: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_us_tax_rate__county_rate
 msgid "County Rate"
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine
+#: model:ir.model.fields,help:l10n_us_sales_tax_engine.field_us_tax_api_cache__county
+msgid "County the provider resolved the address to."
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine
