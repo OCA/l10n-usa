@@ -42,6 +42,7 @@
                             <field name="shipping_zip" />
                             <field name="shipping_state_id" />
                             <field name="shipping_city" />
+                            <field name="shipping_county" />
                         </group>
                         <group string="Result">
                             <field name="source" />

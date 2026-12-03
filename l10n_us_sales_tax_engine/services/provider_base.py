@@ -46,6 +46,7 @@ class ProviderBase(ABC):
                 'city_rate':     0.00,
                 'district_rate': 0.00,
                 'total_rate':    0.07,
+                'county':        'Miami-Dade',  # optional, when known
                 'source_date':   '2025-01-01',
                 'raw_response':  {...},
             }

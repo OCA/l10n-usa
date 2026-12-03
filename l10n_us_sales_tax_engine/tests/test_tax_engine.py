@@ -94,6 +94,19 @@ class TestTaxEngine(UsTaxBaseTest):
         self.assertIsNotNone(result)
         self.assertTrue(result.get("from_cache"))
 
+    def test_cache_keeps_the_county(self):
+        from ..services.cache_manager import CacheManager  # noqa: PLC0415
+
+        provider = self.env["us.tax.provider"].search([("code", "=", "local")], limit=1)
+        cache = CacheManager(self.env, ttl_hours=720)
+        cache_hash = cache.build_hash("32801", "FL", "TANGIBLE", "2025-01-01")
+        cache.set(
+            cache_hash,
+            provider.id,
+            {"total_rate": 0.065, "state_rate": 0.06, "county": "Orange"},
+        )
+        self.assertEqual(cache.get(cache_hash)["county"], "Orange")
+
 
 class TestProviderFallback(UsTaxBaseTest):
     @mute_logger(_TAX_ENGINE_LOGGER)
@@ -335,6 +348,29 @@ class TestTaxEngineApply(UsTaxBaseTest):
             move.with_user(self.invoicer).action_post()
         self.assertEqual(move.state, "posted")
         self.assertTrue(self._apply_failure_notes(move))
+
+    def test_log_names_the_county_of_the_local_rate(self):
+        order = self._create_fl_order()
+        order.action_calculate_us_tax()
+        self.assertEqual(self._last_log(order).shipping_county, "MIAMI-DADE")
+
+    def test_log_keeps_the_whole_rate_breakdown(self):
+        rate = {
+            "total_rate": 0.0775,
+            "state_rate": 0.06,
+            "county_rate": 0.01,
+            "city_rate": 0.005,
+            "district_rate": 0.0025,
+            "county": "Test County",
+        }
+        order = self._create_fl_order()
+        with patch.object(ProviderLocal, "get_rate", return_value=rate):
+            order.action_calculate_us_tax()
+        row = self._last_log(order)
+        self.assertEqual(row.shipping_county, "Test County")
+        self.assertAlmostEqual(row.county_rate, 0.01)
+        self.assertAlmostEqual(row.city_rate, 0.005)
+        self.assertAlmostEqual(row.district_rate, 0.0025)
 
     def test_skip_that_removes_the_us_tax_leaves_a_skipped_row(self):
         order = self._create_fl_order(user=self.salesman)

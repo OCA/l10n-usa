@@ -28,6 +28,7 @@ class CacheManager:
             "city_rate": entry.city_rate,
             "district_rate": entry.district_rate,
             "total_rate": entry.total_rate,
+            "county": entry.county or "",
             "source_date": str(entry.source_date) if entry.source_date else None,
             "from_cache": True,
             "cached_at": str(entry.cached_at),
