@@ -65,7 +65,9 @@ and month for as long as **Cache TTL (hours)** says, so that repeated
 calculations on the same address cost no external call. The cron only
 archives: nothing is deleted, and the archived entries stay readable
 with the *Expired* filter, which keeps the record of what rate was
-applied and when.
+applied and when. They are also the rates the *Use Last Cache*
+failure policy falls back on when no provider answers; such a
+calculation is logged with the source *Expired Cached Result*.
 
 **US Tax: Reset Monthly API Call Counters** (monthly) — sets
 **Calls This Month** back to zero on every provider and re-arms the
