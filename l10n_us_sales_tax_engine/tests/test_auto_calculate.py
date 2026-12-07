@@ -6,7 +6,8 @@ from unittest.mock import patch
 from freezegun import freeze_time
 
 from odoo import fields
-from odoo.tests import tagged
+from odoo.fields import Command
+from odoo.tests import new_test_user, tagged
 
 from ..services.address_resolver import normalize_zip
 from .common import UsTaxBaseTest
@@ -645,6 +646,33 @@ class TestUsTaxOutdated(UsTaxBaseTest):
         order.action_calculate_us_tax()
         self.assertEqual(invoiced_line.tax_id, tax_before)
         self.assertEqual(self._us_taxes(open_line.tax_id).name, "US Sales Tax FL 8%")
+
+    def test_free_line_added_to_an_invoiced_order(self):
+        """The free line is all that is left to price, and it has no amount."""
+        order = self._create_order()
+        order.action_confirm()
+        order._create_invoices().action_post()
+        salesman = new_test_user(
+            self.env,
+            login="us_tax_salesman",
+            groups="sales_team.group_sale_salesman_all_leads",
+        )
+        order = order.with_user(salesman)
+        order.order_line = [
+            Command.create({"product_id": self.product.id, "price_unit": 0.0})
+        ]
+        order.action_calculate_us_tax()
+        self.assertFalse(order.us_tax_is_stale)
+        log = (
+            self.env["us.tax.calculation.log"]
+            .sudo()
+            .search(
+                [("res_model", "=", "sale.order"), ("res_id", "=", order.id)],
+                order="id desc",
+                limit=1,
+            )
+        )
+        self.assertEqual(log.source, "no_lines")
 
     @freeze_time("2026-01-15 20:00:00")
     def test_undated_invoice_hash_ignores_the_user_timezone(self):

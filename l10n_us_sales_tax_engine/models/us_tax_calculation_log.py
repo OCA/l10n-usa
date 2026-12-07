@@ -40,6 +40,7 @@ class UsTaxCalculationLog(models.Model):
             ("exempt_partner", "Exempt — Partner Certificate"),
             ("skip_non_us", "Skipped — Not a US Address"),
             ("skip_no_address", "Skipped — No ZIP or State"),
+            ("no_lines", "Skipped — No Amount to Tax"),
             ("error", "Error"),
         ],
         required=True,
