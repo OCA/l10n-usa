@@ -44,18 +44,24 @@ class CacheManager:
         request_payload: dict = None,
         response_payload: dict = None,
     ):
-        """Save rates to cache."""
+        """Save rates to cache.
+
+        A failed write is rolled back to its savepoint and only logged: the
+        rates are already known, and the transaction of the document being
+        priced must stay usable.
+        """
         try:
-            self.Cache.create_or_update(
-                address_hash=address_hash,
-                provider_id=provider_id,
-                rates=rates,
-                ttl_hours=self.ttl_hours,
-                request_payload=request_payload,
-                response_payload=response_payload,
-                zip_code=zip_code,
-                state_id=state_id,
-            )
+            with self.env.cr.savepoint():
+                self.Cache.create_or_update(
+                    address_hash=address_hash,
+                    provider_id=provider_id,
+                    rates=rates,
+                    ttl_hours=self.ttl_hours,
+                    request_payload=request_payload,
+                    response_payload=response_payload,
+                    zip_code=zip_code,
+                    state_id=state_id,
+                )
             _logger.debug(
                 "Cache SET for hash=%s, TTL=%sh", address_hash[:12], self.ttl_hours
             )
