@@ -1440,6 +1440,11 @@ msgid "Skipped"
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine
+#: model:ir.model.fields.selection,name:l10n_us_sales_tax_engine.selection__us_tax_calculation_log__source__no_lines
+msgid "Skipped — No Amount to Tax"
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine
 #: model:ir.model.fields.selection,name:l10n_us_sales_tax_engine.selection__us_tax_calculation_log__source__skip_no_address
 msgid "Skipped — No ZIP or State"
 msgstr ""
