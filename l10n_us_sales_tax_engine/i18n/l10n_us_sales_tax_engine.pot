@@ -648,6 +648,11 @@ msgid "Expired"
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine
+#: model:ir.model.fields.selection,name:l10n_us_sales_tax_engine.selection__us_tax_calculation_log__source__cache_expired
+msgid "Expired Cached Result"
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine
 #: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_us_tax_api_cache__expires_at
 msgid "Expires At"
 msgstr ""
