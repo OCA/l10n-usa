@@ -68,11 +68,15 @@ class UsTaxApiCache(models.Model):
         zip_code=None,
         state_id=None,
     ):
-        """Upsert a cache entry."""
+        """Upsert a cache entry.
+
+        The entry the purge archived is reactivated, not created again:
+        address_hash and provider_id are unique among archived entries too.
+        """
         now = fields.Datetime.now()
         expires = fields.Datetime.add(now, hours=ttl_hours) if ttl_hours else False
 
-        existing = self.search(
+        existing = self.with_context(active_test=False).search(
             [
                 ("address_hash", "=", address_hash),
                 ("provider_id", "=", provider_id),
@@ -92,6 +96,7 @@ class UsTaxApiCache(models.Model):
             "expires_at": expires,
             "request_payload": json.dumps(request_payload or {}),
             "response_payload": json.dumps(response_payload or {}),
+            "active": True,
         }
         if existing:
             existing.update(vals)
@@ -102,7 +107,6 @@ class UsTaxApiCache(models.Model):
                 "provider_id": provider_id,
                 "zip": zip_code,
                 "state_id": state_id,
-                "active": True,
             }
         )
         return self.create(vals)
