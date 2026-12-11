@@ -2,6 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 from unittest.mock import patch
 
+from odoo import fields
 from odoo.exceptions import MissingError, UserError
 from odoo.tests import new_test_user
 from odoo.tests.common import mute_logger
@@ -179,3 +180,50 @@ class TestProviderOutage(UsTaxBaseTest):
             move.with_user(self.invoicer).action_post()
         self.assertEqual(move.state, "posted")
         self.assertTrue(self._outage_notes(move))
+
+    def _expired_cache_entry(self):
+        """Cache a 6.5% rate for the test ZIP that expired two days ago."""
+        Cache = self.env["us.tax.api.cache"].sudo()
+        entry = Cache.create_or_update(
+            Cache.build_hash("33101", "FL", "TANGIBLE", str(fields.Date.today())[:7]),
+            False,
+            {
+                "total_rate": 0.065,
+                "state_rate": 0.06,
+                "county_rate": 0.005,
+                "county": "Cached County",
+            },
+            ttl_hours=1,
+            zip_code="33101",
+        )
+        entry.expires_at = fields.Datetime.subtract(fields.Datetime.now(), days=2)
+        return entry
+
+    def _assert_rated_from_the_expired_cache(self):
+        order = self._create_fl_order()
+        with self._providers_down():
+            order.action_calculate_us_tax()
+        self.assertEqual(order.us_tax_source, "cache_expired")
+        self.assertEqual(order.order_line.tax_id.name, "US Sales Tax FL 6.5%")
+        row = (
+            self.env["us.tax.calculation.log"]
+            .sudo()
+            .search([("res_model", "=", "sale.order"), ("res_id", "=", order.id)])
+        )
+        self.assertEqual(row.source, "cache_expired")
+        self.assertEqual(row.status, "success")
+        self.assertEqual(row.shipping_county, "Cached County")
+
+    @mute_logger(_TAX_ENGINE_LOGGER, _AUTO_MIXIN_LOGGER)
+    def test_last_cache_rates_with_the_expired_entry(self):
+        self._set_fail_policy("last_cache")
+        self._expired_cache_entry()
+        self._assert_rated_from_the_expired_cache()
+
+    @mute_logger(_TAX_ENGINE_LOGGER, _AUTO_MIXIN_LOGGER)
+    def test_last_cache_rates_with_a_purged_entry(self):
+        self._set_fail_policy("last_cache")
+        entry = self._expired_cache_entry()
+        self.env["us.tax.api.cache"].sudo().purge_expired()
+        self.assertFalse(entry.active)
+        self._assert_rated_from_the_expired_cache()
