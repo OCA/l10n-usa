@@ -337,6 +337,11 @@ msgid "Code"
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine
+#: model:ir.model,name:l10n_us_sales_tax_engine.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine
 #: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_us_tax_nexus__company_id
 msgid "Company"
 msgstr ""
@@ -925,6 +930,23 @@ msgid "Legal reference or notes..."
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine
+#: model_terms:ir.ui.view,arch_db:l10n_us_sales_tax_engine.res_config_settings_view_us_tax
+msgid ""
+"Liability account for the tax collected. Set on the taxes the engine creates"
+" when they have none; shared by the company and its branches."
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine
+#: model:ir.model.fields,help:l10n_us_sales_tax_engine.field_res_company__us_tax_payable_account_id
+#: model:ir.model.fields,help:l10n_us_sales_tax_engine.field_res_config_settings__us_tax_payable_account_id
+msgid ""
+"Liability account the US sales taxes created by the engine book the "
+"collected tax on. It is set on the taxes that have none; an account already "
+"on a tax is kept. The taxes are shared by a company and its branches, so the"
+" account of the main company is used."
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine
 #: model_terms:ir.ui.view,arch_db:l10n_us_sales_tax_engine.view_us_tax_provider_list
 msgid "Limit"
 msgstr ""
@@ -1353,6 +1375,11 @@ msgid "Sales Order Line"
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine
+#: model_terms:ir.ui.view,arch_db:l10n_us_sales_tax_engine.res_config_settings_view_us_tax
+msgid "Sales Tax Payable Account"
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine
 #: model_terms:ir.ui.view,arch_db:l10n_us_sales_tax_engine.view_us_tax_provider_list
 msgid "Sandbox"
 msgstr ""
@@ -1685,6 +1712,12 @@ msgstr ""
 #. module: l10n_us_sales_tax_engine
 #: model_terms:ir.ui.view,arch_db:l10n_us_sales_tax_engine.res_config_settings_view_us_tax
 msgid "US Sales Tax Engine"
+msgstr ""
+
+#. module: l10n_us_sales_tax_engine
+#: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_res_company__us_tax_payable_account_id
+#: model:ir.model.fields,field_description:l10n_us_sales_tax_engine.field_res_config_settings__us_tax_payable_account_id
+msgid "US Sales Tax Payable Account"
 msgstr ""
 
 #. module: l10n_us_sales_tax_engine
