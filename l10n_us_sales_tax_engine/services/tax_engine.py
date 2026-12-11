@@ -744,6 +744,23 @@ class UsTaxEngineService(models.AbstractModel):
             vals["tax_group_id"] = self._get_us_tax_group(tax.company_id).id
         if vals:
             tax.write(vals)
+        self._set_us_tax_payable_account(tax)
+
+    @api.model
+    def _set_us_tax_payable_account(self, tax):
+        """Book the tax on the payable account of its company.
+
+        A tax is created with no account on its distribution, which sends
+        the collected tax to the income account of the invoice line. Only
+        the lines with no account are filled in: one set by hand is kept.
+        """
+        account = tax.company_id.root_id.us_tax_payable_account_id
+        if not account:
+            return
+        lines = tax.invoice_repartition_line_ids | tax.refund_repartition_line_ids
+        lines.filtered(
+            lambda line: line.repartition_type == "tax" and not line.account_id
+        ).account_id = account
 
     @api.model
     def _get_or_create_state_tax(self, state_code, company, rate_pct=0.0):
@@ -786,6 +803,7 @@ class UsTaxEngineService(models.AbstractModel):
                     "description": f"US Sales Tax — {state_code} @ {amount_pct:.4g}%",
                 }
             )
+            self._set_us_tax_payable_account(tax)
             _logger.info('Created tax "%s" at %s%%', name, amount_pct)
         else:
             self._repair_us_tax(tax)
@@ -835,6 +853,7 @@ class UsTaxEngineService(models.AbstractModel):
                     ),
                 }
             )
+            self._set_us_tax_payable_account(tax)
             _logger.info('Created tax "%s"', name)
         else:
             self._repair_us_tax(tax)
