@@ -662,12 +662,14 @@ class UsTaxEngineService(models.AbstractModel):
         predates _process()'s sudo, and account.tax creation needs it.
 
         Only product lines are touched, for the same reason as on the
-        sale order. A skip returns the lines it took the engine's tax off.
+        sale order, and only those the move's _us_tax_get_lines() hook
+        returns: a down payment line keeps the taxes Odoo gave it. A skip
+        returns the lines it took the engine's tax off.
         """
         self = self.sudo()
         move_source = result.get("source", "")
         lines_map = {r["line_id"]: r for r in result.get("lines", [])}
-        product_lines = move.invoice_line_ids.filtered(
+        product_lines = move._us_tax_get_lines().filtered(
             lambda line: line.display_type == "product"
         )
         state_code = (

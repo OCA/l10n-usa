@@ -47,8 +47,13 @@ class AccountMove(models.Model):
         return (self.invoice_date or fields.Date.today()).isoformat()
 
     def _us_tax_get_lines(self):
-        """Return the invoice lines."""
-        return self.invoice_line_ids
+        """Return the invoice lines, down payments left out.
+
+        A down payment line has no product to read a fiscal category from.
+        Odoo already gives it the taxes of the order lines it was taken
+        from, one line per tax, so the share of an exempt line stays exempt.
+        """
+        return self.invoice_line_ids.filtered(lambda line: not line.is_downpayment)
 
     def _us_tax_engine_run(self):
         """Run the engine for this move."""

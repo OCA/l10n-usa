@@ -17,3 +17,4 @@ from . import test_auto_calculate  # noqa: F401
 from . import test_live_mode  # noqa: F401
 from . import test_tax_payable_account  # noqa: F401
 from . import test_api_cache  # noqa: F401
+from . import test_down_payment  # noqa: F401
