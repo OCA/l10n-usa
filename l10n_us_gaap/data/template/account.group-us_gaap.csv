@@ -46,7 +46,7 @@ l10n_us_gaap_account_group_2_1_4,Taxes Payable,214
 l10n_us_gaap_account_group_2_1_5,Interest And Dividends Payable,215
 l10n_us_gaap_account_group_2_2,Debt And Capital Lease Obligations,22
 l10n_us_gaap_account_group_2_2_1,Debts,221
-l10n_us_gaap_account_group_2_2_2,Notes And Loans Payable,22.2
+l10n_us_gaap_account_group_2_2_2,Notes And Loans Payable,222
 l10n_us_gaap_account_group_2_2_3,Special Assessment Bond,223
 l10n_us_gaap_account_group_2_2_4,Long-Term Federal Home Loan Bank Advances,224
 l10n_us_gaap_account_group_2_2_5,Capital Lease Obligations,225
@@ -80,7 +80,7 @@ l10n_us_gaap_account_group_3_2_4,Suspense Account,324
 l10n_us_gaap_account_group_3_3,Accumulated Other Comprehensive Income,33
 l10n_us_gaap_account_group_3_3_1,Foreign Currency Translation Gain (Loss),331
 l10n_us_gaap_account_group_3_3_2,Available For Sale Securities Gain (Loss),332
-l10n_us_gaap_account_group_3_3_3,Impairment Debt Securities,33.3
+l10n_us_gaap_account_group_3_3_3,Impairment Debt Securities,333
 l10n_us_gaap_account_group_3_3_4,Cash Flow Hedges Gain (Loss),334
 l10n_us_gaap_account_group_3_3_5,Defined Benefit Plan Income (Loss),335
 l10n_us_gaap_account_group_3_4,Other Equity,34
@@ -105,7 +105,7 @@ l10n_us_gaap_account_group_4_2,Services,42
 l10n_us_gaap_account_group_4_2_1,General Services,421
 l10n_us_gaap_account_group_4_2_2,"Allowances, Discounts",422
 l10n_us_gaap_account_group_4_2_2_1,Sales Allowances,4221
-l10n_us_gaap_account_group_4_2_2_2,Sales Discounts,422.2
+l10n_us_gaap_account_group_4_2_2_2,Sales Discounts,4222
 l10n_us_gaap_account_group_4_2_3,Itemized Services,423
 l10n_us_gaap_account_group_4_2_3_1,Other Sales Revenues,4231
 l10n_us_gaap_account_group_4_3,Other Operating Income,43
