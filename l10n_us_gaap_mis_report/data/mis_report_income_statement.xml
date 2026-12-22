@@ -27,9 +27,7 @@
         <field name="name">us_4_1_1</field>
         <field name="description">Products And Merchandise</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '411%')]</field>
+        <field name="expression">-balp[411%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -47,9 +45,7 @@
         <field name="name">us_4_1_2</field>
         <field name="description">Allowances, Discounts</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '412%')]</field>
+        <field name="expression">-balp[412%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -67,9 +63,7 @@
         <field name="name">us_4_2_1</field>
         <field name="description">General Services</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '421%')]</field>
+        <field name="expression">-balp[421%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -87,9 +81,7 @@
         <field name="name">us_4_2_2</field>
         <field name="description">Allowances, Discounts</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '422%')]</field>
+        <field name="expression">-balp[422%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -107,9 +99,7 @@
         <field name="name">us_4_2_3</field>
         <field name="description">Itemized Services</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '423%')]</field>
+        <field name="expression">-balp[423%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -127,9 +117,7 @@
         <field name="name">us_4_3_1</field>
         <field name="description">Other Recurring Income</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '431%')]</field>
+        <field name="expression">-balp[431%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -147,9 +135,7 @@
         <field name="name">us_5_1_1</field>
         <field name="description">Cost Of Revenue</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l1" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '511%')]</field>
+        <field name="expression">-balp[511%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -193,9 +179,7 @@
         <field name="name">us_5_1_2</field>
         <field name="description">Selling, General, Administrative</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '512%')]</field>
+        <field name="expression">-balp[512%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -213,9 +197,7 @@
         <field name="name">us_5_1_3</field>
         <field name="description">Doubtful Accounts</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '513%')]</field>
+        <field name="expression">-balp[513%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -258,9 +240,7 @@
         <field name="name">us_6_1_1</field>
         <field name="description">Foreign Currency</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '611%')]</field>
+        <field name="expression">-balp[61101%,61102%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -278,9 +258,7 @@
         <field name="name">us_6_1_2</field>
         <field name="description">Other Non-Operating Income Or Loss</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '612%')]</field>
+        <field name="expression">-balp[612%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -298,9 +276,7 @@
         <field name="name">us_6_1_3</field>
         <field name="description">Restructuring Charge</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '613%')]</field>
+        <field name="expression">-balp[613%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -320,9 +296,7 @@
             name="description"
         >Inventory Write-Downs (Not Recognized In Cost Of Sales)</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '614%')]</field>
+        <field name="expression">-balp[614%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -340,9 +314,7 @@
         <field name="name">us_6_1_5</field>
         <field name="description">Impairment Charge</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '615%')]</field>
+        <field name="expression">-balp[615%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -360,9 +332,7 @@
         <field name="name">us_6_1_6</field>
         <field name="description">Extinguishment Of Debt</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '616%')]</field>
+        <field name="expression">-balp[616%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -382,9 +352,7 @@
             name="description"
         >Business Combination, Acquisition Related Costs</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '617%')]</field>
+        <field name="expression">-balp[617%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -402,9 +370,7 @@
         <field name="name">us_6_1_8</field>
         <field name="description">Gain (Loss) Related To Litigation Settlement</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '618%')]</field>
+        <field name="expression">-balp[618%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -422,9 +388,7 @@
         <field name="name">us_6_1_9</field>
         <field name="description">Asset Retirement Obligation</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '619%')]</field>
+        <field name="expression">-balp[619%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -442,9 +406,7 @@
         <field name="name">us_6_1_10</field>
         <field name="description">Unusual And/Or Infrequent Items</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '6110%')]</field>
+        <field name="expression">-balp[61100%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -462,9 +424,7 @@
         <field name="name">us_6_1_11</field>
         <field name="description">Additional Itemized Gains And Losses</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '6111%')]</field>
+        <field name="expression">-balp[6111%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -495,9 +455,7 @@
         <field name="name">us_6_2_1</field>
         <field name="description">Non-Operating Revenues</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '621%')]</field>
+        <field name="expression">-balp[621%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -515,9 +473,7 @@
         <field name="name">us_6_2_2</field>
         <field name="description">Non-Operating Expenses</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '622%')]</field>
+        <field name="expression">-balp[622%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -535,9 +491,7 @@
         <field name="name">us_6_3</field>
         <field name="description">Non-Monetary Transactions</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '63%')]</field>
+        <field name="expression">-balp[63%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -565,9 +519,7 @@
         <field name="name">us_7</field>
         <field name="description">Income Tax (Benefit)</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l3" />
-        <field
-            name="expression"
-        >-balp[('group_id.code_prefix_start', '=like', '7%')]</field>
+        <field name="expression">-balp[7%]</field>
         <field name="auto_expand_accounts">True</field>
         <field
             name="auto_expand_accounts_style_id"
@@ -585,6 +537,6 @@
         <field name="name">net_income</field>
         <field name="description">Net Income</field>
         <field name="style_id" ref="mis_report_style_l10n_us_gaap_l1i" />
-        <field name="expression">earnings_before_income_taxes-us_7</field>
+        <field name="expression">earnings_before_income_taxes+us_7</field>
     </record>
 </odoo>
