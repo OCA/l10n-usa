@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ==============================================
 MIS Builder Templates for US Chart of Accounts
 ==============================================
@@ -17,7 +13,7 @@ MIS Builder Templates for US Chart of Accounts
 .. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fl10n--usa-lightgray.png?logo=github
@@ -63,9 +59,9 @@ Configuration
   indicating the required periods, and using one of the templates
   provided by this module.
 
-If you create new accounts, make sure that they fall into the right
-account group, and they will then be displayed correctly in the MIS
-Reports.
+If you create new accounts, make sure that their code starts with the
+prefix of the right report line, and they will then be displayed
+correctly in the MIS Reports.
 
 Bug Tracker
 ===========
@@ -94,6 +90,10 @@ Contributors
   - Miquel Raïch <miquel.raich@forgeflow.com>
   - Joan Sisquella Andrés <joan.sisquella@forgeflow.com>
   - Christopher Ormaza <chris.ormaza@forgeflow.com>
+
+- Binhex <https://binhex.cloud>
+
+  - Edilio Escalona Almira <e.escalona@binhex.cloud>
 
 Maintainers
 -----------
