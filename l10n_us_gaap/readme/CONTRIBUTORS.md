@@ -2,3 +2,5 @@
 - Diogo Duarte \<<dduarte@odoogap.com>\>
 - Bhavesh Odedra \<<bodedra@opensourceintegrators.com>\>
 - Levent Karakas \<<leventk@eska.biz>\>
+- [Binhex](https://www.binhex.cloud):
+  - Edilio Escalona Almira \<<e.escalona@binhex.cloud>\>
