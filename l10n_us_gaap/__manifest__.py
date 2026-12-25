@@ -1,6 +1,6 @@
 {
     "name": "United States Sample GAAP Chart of Accounts",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "development_status": "Mature",
     "category": "Accounting/Localizations/Account Charts",
     "countries": ["us"],
